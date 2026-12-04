@@ -1,0 +1,295 @@
+/* PENGATURAN DASAR */
+:root {
+    --warna-utama: #2563eb;
+    --warna-gelap: #0f172a;
+    --warna-background: #f1f5f9;
+    --warna-putih: #ffffff;
+    --spasi: 20px;
+    --radius: 15px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: var(--warna-background);
+    color: var(--warna-gelap);
+    line-height: 1.7;
+}
+
+/* NAVBAR */
+header {
+    background: var(--warna-gelap);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    color: #60a5fa;
+}
+
+.navbar ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar ul a {
+    color: white;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.navbar ul a:hover {
+    color: #60a5fa;
+}
+
+#menuToggle {
+    display: none;
+}
+
+/* HERO */
+.hero {
+    min-height: 520px;
+    max-width: 1100px;
+    margin: auto;
+    padding: 60px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.hero-text {
+    flex: 1;
+    min-width: 0;
+}
+
+.subjudul {
+    color: var(--warna-utama);
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(28px, 5vw, 42px);
+    margin: 15px 0;
+}
+
+.hero h1 span {
+    color: var(--warna-utama);
+}
+
+.hero h3 {
+    margin-bottom: 15px;
+}
+
+.hero-text p {
+    margin-bottom: 20px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--warna-utama);
+    color: white;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-3px);
+}
+
+/* FOTO */
+.hero-image {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    min-width: 0;
+}
+
+.avatar {
+    width: min(280px, 100%);
+    height: 320px;
+    border: 5px solid var(--warna-utama);
+    border-radius: 25px;
+    background: #dbeafe;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--warna-utama);
+}
+
+.avatar span {
+    font-size: 40px;
+    font-weight: bold;
+}
+
+/* BAGIAN UMUM */
+.section {
+    padding: 65px 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.judul {
+    text-align: center;
+    font-size: 30px;
+    color: var(--warna-utama);
+    margin-bottom: 35px;
+}
+
+/* TENTANG */
+.tentang-box {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px #00000010;
+}
+
+/* CARD PENDIDIKAN DAN HOBI */
+.card-container {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+    gap: var(--spasi);
+}
+
+.card {
+    min-width: 0;
+    background: white;
+    padding: 25px;
+    border-radius: var(--radius);
+    box-shadow: 0 4px 12px #00000010;
+    transition: 0.3s;
+    overflow-wrap: anywhere;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card h3 {
+    color: var(--warna-utama);
+    margin-bottom: 10px;
+}
+
+.card span {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* KEAHLIAN */
+.skill-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+}
+
+.skill {
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 12px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+}
+
+/* KONTAK */
+.kontak-box {
+    background: white;
+    padding: 30px;
+    border-radius: var(--radius);
+    text-align: center;
+    box-shadow: 0 4px 12px #00000010;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+footer {
+    background: var(--warna-gelap);
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    #menuToggle {
+        display: block;
+        background: var(--warna-utama);
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 8px 13px;
+        font-size: 20px;
+        cursor: pointer;
+    }
+
+    .navbar ul {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .navbar ul.aktif {
+        display: flex;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .avatar {
+        height: 250px;
+    }
+
+    .section {
+        padding: 45px 20px;
+    }
+}.foto {
+    width: 300px;
+    height: 350px;
+    border: 4px solid #1746b5;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
